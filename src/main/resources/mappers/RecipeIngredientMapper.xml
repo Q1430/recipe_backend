@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.recipe.recipe_backend.mapper.RecipeIngredientMapper">
+  <resultMap id="BaseResultMap" type="com.recipe.recipe_backend.entity.RecipeIngredient">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="recipe_id" jdbcType="BIGINT" property="recipeId" />
+    <result column="ingredient_id" jdbcType="BIGINT" property="ingredientId" />
+    <result column="amount" jdbcType="VARCHAR" property="amount" />
+    <result column="note" jdbcType="VARCHAR" property="note" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, recipe_id, ingredient_id, amount, note
+  </sql>
+  <select id="selectByExample" parameterType="com.recipe.recipe_backend.entity.RecipeIngredientExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from recipe_ingredients
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from recipe_ingredients
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from recipe_ingredients
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.recipe.recipe_backend.entity.RecipeIngredientExample">
+    delete from recipe_ingredients
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.recipe.recipe_backend.entity.RecipeIngredient">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into recipe_ingredients (recipe_id, ingredient_id, amount, 
+      note)
+    values (#{recipeId,jdbcType=BIGINT}, #{ingredientId,jdbcType=BIGINT}, #{amount,jdbcType=VARCHAR}, 
+      #{note,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.recipe.recipe_backend.entity.RecipeIngredient">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into recipe_ingredients
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="recipeId != null">
+        recipe_id,
+      </if>
+      <if test="ingredientId != null">
+        ingredient_id,
+      </if>
+      <if test="amount != null">
+        amount,
+      </if>
+      <if test="note != null">
+        note,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="recipeId != null">
+        #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="ingredientId != null">
+        #{ingredientId,jdbcType=BIGINT},
+      </if>
+      <if test="amount != null">
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="note != null">
+        #{note,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.recipe.recipe_backend.entity.RecipeIngredientExample" resultType="java.lang.Long">
+    select count(*) from recipe_ingredients
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update recipe_ingredients
+    <set>
+      <if test="row.id != null">
+        id = #{row.id,jdbcType=BIGINT},
+      </if>
+      <if test="row.recipeId != null">
+        recipe_id = #{row.recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="row.ingredientId != null">
+        ingredient_id = #{row.ingredientId,jdbcType=BIGINT},
+      </if>
+      <if test="row.amount != null">
+        amount = #{row.amount,jdbcType=VARCHAR},
+      </if>
+      <if test="row.note != null">
+        note = #{row.note,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update recipe_ingredients
+    set id = #{row.id,jdbcType=BIGINT},
+      recipe_id = #{row.recipeId,jdbcType=BIGINT},
+      ingredient_id = #{row.ingredientId,jdbcType=BIGINT},
+      amount = #{row.amount,jdbcType=VARCHAR},
+      note = #{row.note,jdbcType=VARCHAR}
+    <if test="example != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.recipe.recipe_backend.entity.RecipeIngredient">
+    update recipe_ingredients
+    <set>
+      <if test="recipeId != null">
+        recipe_id = #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="ingredientId != null">
+        ingredient_id = #{ingredientId,jdbcType=BIGINT},
+      </if>
+      <if test="amount != null">
+        amount = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="note != null">
+        note = #{note,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.recipe.recipe_backend.entity.RecipeIngredient">
+    update recipe_ingredients
+    set recipe_id = #{recipeId,jdbcType=BIGINT},
+      ingredient_id = #{ingredientId,jdbcType=BIGINT},
+      amount = #{amount,jdbcType=VARCHAR},
+      note = #{note,jdbcType=VARCHAR}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

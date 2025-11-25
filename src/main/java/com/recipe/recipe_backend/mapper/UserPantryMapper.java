@@ -1,0 +1,30 @@
+package com.recipe.recipe_backend.mapper;
+
+import com.recipe.recipe_backend.entity.UserPantry;
+import com.recipe.recipe_backend.entity.UserPantryExample;
+import java.util.List;
+import org.apache.ibatis.annotations.Param;
+
+public interface UserPantryMapper {
+    long countByExample(UserPantryExample example);
+
+    int deleteByExample(UserPantryExample example);
+
+    int deleteByPrimaryKey(Long id);
+
+    int insert(UserPantry row);
+
+    int insertSelective(UserPantry row);
+
+    List<UserPantry> selectByExample(UserPantryExample example);
+
+    UserPantry selectByPrimaryKey(Long id);
+
+    int updateByExampleSelective(@Param("row") UserPantry row, @Param("example") UserPantryExample example);
+
+    int updateByExample(@Param("row") UserPantry row, @Param("example") UserPantryExample example);
+
+    int updateByPrimaryKeySelective(UserPantry row);
+
+    int updateByPrimaryKey(UserPantry row);
+}
