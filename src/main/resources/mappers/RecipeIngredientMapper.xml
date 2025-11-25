@@ -208,4 +208,7 @@
       note = #{note,jdbcType=VARCHAR}
     where id = #{id,jdbcType=BIGINT}
   </update>
+    <select id="selectByRecipeId" resultMap="BaseResultMap">
+        select * from recipe_ingredients where recipe_id = #{recipeId}
+    </select>
 </mapper>

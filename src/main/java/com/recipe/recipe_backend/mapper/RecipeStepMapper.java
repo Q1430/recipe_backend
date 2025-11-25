@@ -33,4 +33,6 @@ public interface RecipeStepMapper {
     int updateByPrimaryKeyWithBLOBs(RecipeStep row);
 
     int updateByPrimaryKey(RecipeStep row);
+
+    List<RecipeStep> selectByRecipeId(@Param("recipeId") Long recipeId);
 }

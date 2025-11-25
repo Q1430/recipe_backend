@@ -104,6 +104,12 @@
             <version>0.11.5</version>
             <scope>runtime</scope>
         </dependency>
+        <!--pagehelper-->
+        <dependency>
+            <groupId>com.github.pagehelper</groupId>
+            <artifactId>pagehelper-spring-boot-starter</artifactId>
+            <version>1.4.7</version> <!-- 最新版本可去 Maven 仓库查询 -->
+        </dependency>
     </dependencies>
 
     <build>

@@ -33,4 +33,6 @@ public interface RecipeMapper {
     int updateByPrimaryKeyWithBLOBs(Recipe row);
 
     int updateByPrimaryKey(Recipe row);
+
+    List<Recipe> selectAll();
 }

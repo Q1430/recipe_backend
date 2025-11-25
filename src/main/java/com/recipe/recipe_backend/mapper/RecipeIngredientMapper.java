@@ -27,4 +27,6 @@ public interface RecipeIngredientMapper {
     int updateByPrimaryKeySelective(RecipeIngredient row);
 
     int updateByPrimaryKey(RecipeIngredient row);
+
+    List<RecipeIngredient> selectByRecipeId(@Param("recipeId") Long recipeId);
 }
