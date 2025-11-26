@@ -445,6 +445,7 @@
     where id = #{id,jdbcType=BIGINT}
   </update>
     <select id="selectAll" resultMap="BaseResultMap">
-        SELECT * from recipes
+        SELECT * FROM recipes
     </select>
+
 </mapper>

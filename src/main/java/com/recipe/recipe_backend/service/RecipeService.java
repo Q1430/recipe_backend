@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class RecipeServices {
+public class RecipeService {
 
     private final RecipeMapper recipeMapper;
     private final RecipeStepMapper recipeStepMapper;
@@ -43,18 +43,23 @@ public class RecipeServices {
         //查询数据库 只查主表，列表页不需要展示详细步骤
         List<Recipe> recipes = recipeMapper.selectAll();
 
-        //转换Entity to DTO
-        PageInfo pageInfo = new PageInfo(recipes);
+        //获取分页元数据
+        PageInfo<Recipe> pageInfo = new PageInfo<>(recipes);
 
-        //将PageInfo<Recipe>转为PageInfo<RecipeDto>
-        PageInfo<RecipeDto> dtoPageInfo = new PageInfo<>();
-        BeanUtils.copyProperties(recipes, dtoPageInfo);
+//        //将PageInfo<Recipe>转为PageInfo<RecipeDto>
+//        PageInfo<RecipeDto> dtoPageInfo = new PageInfo<>();
+//        BeanUtils.copyProperties(recipes, dtoPageInfo);
 
         //转换列表内容
         List<RecipeDto> dtoList = recipes.stream()
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
 
+        // 5. 创建目标 PageInfo 对象
+        PageInfo<RecipeDto> dtoPageInfo = new PageInfo<>();
+        //复制分页属性
+        BeanUtils.copyProperties(pageInfo, dtoList);
+        dtoPageInfo.setList(dtoList);
         return  dtoPageInfo;
     }
 

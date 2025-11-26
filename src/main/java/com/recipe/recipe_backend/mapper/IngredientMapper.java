@@ -27,4 +27,8 @@ public interface IngredientMapper {
     int updateByPrimaryKeySelective(Ingredient row);
 
     int updateByPrimaryKey(Ingredient row);
+
+    List<Ingredient> selectByName(String ingredientName);
+
+    List<Ingredient> selectAll();
 }

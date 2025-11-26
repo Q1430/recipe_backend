@@ -8,11 +8,11 @@ spring:
     # 3. 数据库密码
     password: 1430888526
     driver-class-name: com.mysql.cj.jdbc.Driver
-minio:
-  endpoint: http://107.172.155.123:9000  # 注意是 9000，不是 9001
-  access-key: admin
-  secret-key: 1430888526
-  bucket-name: recipe-avatar
+  minio:
+    endpoint: http://107.172.155.123:9000  # 注意是 9000，不是 9001
+    access-key: admin
+    secret-key: 1430888526
+    bucket-name: recipe-avatar
 mybatis:
   mapper-locations: classpath:mappers/*.xml
   type-aliases-package: com.recipe.recipe_backend.entity

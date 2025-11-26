@@ -1,5 +1,7 @@
 package com.recipe.recipe_backend.mapper;
 
+import com.recipe.recipe_backend.dto.RecipeDto;
+import com.recipe.recipe_backend.entity.Recipe;
 import com.recipe.recipe_backend.entity.UserFavorite;
 import com.recipe.recipe_backend.entity.UserFavoriteExample;
 import java.util.List;
@@ -27,4 +29,11 @@ public interface UserFavoriteMapper {
     int updateByPrimaryKeySelective(UserFavorite row);
 
     int updateByPrimaryKey(UserFavorite row);
+
+    List<Recipe> selectRecipesByUserId(Long userId);
+
+    Integer countByUserIdAndRecipeId(@Param("userId")Long userId, @Param("recipeId")Long recipeId);
+
+    int deleteByUserIdAndRecipeId(@Param("userId") Long userId, @Param("recipeId") Long recipeId);
+
 }
