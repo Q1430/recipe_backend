@@ -223,4 +223,23 @@
       created_at = #{createdAt,jdbcType=TIMESTAMP}
     where id = #{id,jdbcType=BIGINT}
   </update>
+    <select id="selectPantryByUserId" resultType="com.recipe.app.dto.PantryDto">
+        SELECT
+            up.id,
+            up.quantity,
+            up.expire_date as expireDate,
+            i.id as ingredientId,
+            i.name as ingredientName,
+            i.image_url as ingredientImage,
+            i.category as ingredientCategory
+        FROM user_pantry up
+                 JOIN ingredients i ON up.ingredient_id = i.id
+        WHERE up.user_id = #{userId}
+        ORDER BY up.created_at DESC
+    </select>
+    <select id="selectIngredientIdByUserId" resultType="long">
+        SELECT *
+        FROM user_pantry
+        WHERE userId = #{userId} and ingredientId = #{ingredientId}
+    </select>
 </mapper>
