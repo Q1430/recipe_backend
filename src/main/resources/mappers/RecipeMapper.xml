@@ -448,4 +448,18 @@
         SELECT * FROM recipes
     </select>
 
+    <select id="searchByIngredientIds" resultMap="BaseResultMap">
+        SELECT
+        r.*,
+        COUNT(ri.ingredient_id) as match_count
+        FROM recipes r
+        JOIN recipe_ingredients ri ON r.id = ri.recipe_id
+        WHERE ri.ingredient_id IN
+        <foreach item="item" index="index" collection="ingredientIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        GROUP BY r.id
+        ORDER BY match_count DESC
+        LIMIT 20
+    </select>
 </mapper>

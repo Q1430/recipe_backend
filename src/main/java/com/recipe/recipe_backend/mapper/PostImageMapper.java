@@ -27,4 +27,6 @@ public interface PostImageMapper {
     int updateByPrimaryKeySelective(PostImage row);
 
     int updateByPrimaryKey(PostImage row);
+
+    List<PostImage> selectByPostIds(@Param("postIds") List<Long> postIds);
 }

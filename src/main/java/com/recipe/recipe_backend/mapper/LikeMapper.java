@@ -27,4 +27,8 @@ public interface LikeMapper {
     int updateByPrimaryKeySelective(Like row);
 
     int updateByPrimaryKey(Like row);
+
+    int countByUserIdAndPostId(Long userId, Long postId);
+
+    void deleteByUserIdAndPostId(Long userId, Long postId);
 }

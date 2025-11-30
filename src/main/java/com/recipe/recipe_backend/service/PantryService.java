@@ -1,10 +1,12 @@
 package com.recipe.recipe_backend.service;
 
+import com.recipe.recipe_backend.dto.PantryDto;
 import com.recipe.recipe_backend.entity.UserPantry;
 import com.recipe.recipe_backend.mapper.UserPantryMapper;
 import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
@@ -16,45 +18,56 @@ public class PantryService {
     private final UserPantryMapper userPantryMapper;
 
     //获取我的冰箱列表
-    public List<UserPantry> selectByUserId() {
-        Long
-        if (SecurityUtils.getCurrentUser().getId()) {
-            //TODO("getId可能为空，后面再处理")
-            return userPantryMapper.selectByUserId(userId);
+    public List<PantryDto> selectByUserId() {
+        Long userId = SecurityUtils.getCurrentUserId();
+        if (userId == null) {
+            return null;
         }else {
-            return userPantryMapper.selectByUserId(userId);
+            return userPantryMapper.selectPantryByUserId(userId);
         }
     }
+    //查找冰箱里是否有某种食材
+    public UserPantry selectByUserIdAndIngredientId(Long ingredientId) {
+        Long userId = SecurityUtils.getCurrentUserId();
+        if (userId == null&&ingredientId==null) {
+            return null;
+        }else {
+            return userPantryMapper.selectByUserIdAndIngredientId(userId,ingredientId);
+        }
+    }
+
+    @Transactional
     //添加食材到冰箱,先返回boolean,不过好像不用返回
     public Boolean addToPantry(Long ingredientId, String quantity, Date expiration) {
-        Long userId = SecurityUtils.getCurrentUser().getId();
-        //TODO("getId可能为空，后面再处理")
-        UserPantry userPantry = new UserPantry();
-        userPantry.setUserId(userId);
+        Long userId = SecurityUtils.getCurrentUserId();
+        UserPantry existingItem = userPantryMapper.selectByUserIdAndIngredientId(userId, ingredientId);
         if(ingredientId==null || quantity==null){
             return false;
-        } else if (userPantryMapper.selectAllIngredientIdByUserId(userId).contains(ingredientId)) {
-            //TODO("需要考虑是新增还是更新数量 这里先做个简单的逻辑，后续再改")
-            userPantry.setIngredientId(ingredientId);
-            userPantry.setQuantity(userPantry.getQuantity()+quantity);
-            userPantryMapper.insert(userPantry);//忘写update了，后面再写
-            return  true;
+        } else if (userPantryMapper.selectByUserIdAndIngredientId(userId,ingredientId)!=null) {
+            //直接覆盖旧值
+            existingItem.setQuantity(quantity);
+            if(expiration!=null){
+                existingItem.setExpireDate(expiration);
+            }
+            return userPantryMapper.updateByPrimaryKeySelective(existingItem)>0;
         } else {
-            userPantry.setIngredientId(ingredientId);
-            userPantry.setQuantity(quantity);
-            userPantry.setExpireDate(expiration);
-            return userPantryMapper.insert(userPantry)>0;
+            //不存在则新增
+            UserPantry newItem = new UserPantry();
+            newItem.setUserId(userId);
+            newItem.setIngredientId(ingredientId);
+            newItem.setQuantity(quantity);
+            newItem.setExpireDate(expiration);
+            return userPantryMapper.insert(newItem) > 0;
         }
     }
 
     public Boolean deleteFromPantry(Long ingredientId) {
-        Long userId = SecurityUtils.getCurrentUser().getId();
-        if(ingredientId==null || userId==null){
+        Long userId = SecurityUtils.getCurrentUserId();
+        UserPantry existingItem = userPantryMapper.selectByUserIdAndIngredientId(userId, ingredientId);
+        if(ingredientId==null || userId==null||existingItem==null){
             return false;
-        }else if (userPantryMapper.selectAllIngredientIdByUserId(userId).contains(ingredientId)) {
-            return userPantryMapper.deleteByPrimaryKey(ingredientId)>0;
         }else {
-            return false;
+            return userPantryMapper.deleteByPrimaryKey(ingredientId)>0;
         }
     }
 }

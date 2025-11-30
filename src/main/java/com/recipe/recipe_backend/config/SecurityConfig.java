@@ -36,6 +36,7 @@ public class SecurityConfig {
                         //允许所有人访问错误路径，以便看到真实的报错信息
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/ingredients/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/posts/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 //设置session为无状态

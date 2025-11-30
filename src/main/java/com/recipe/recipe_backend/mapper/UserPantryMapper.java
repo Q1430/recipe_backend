@@ -1,5 +1,6 @@
 package com.recipe.recipe_backend.mapper;
 
+import com.recipe.recipe_backend.dto.PantryDto;
 import com.recipe.recipe_backend.entity.Ingredient;
 import com.recipe.recipe_backend.entity.UserPantry;
 import com.recipe.recipe_backend.entity.UserPantryExample;
@@ -29,9 +30,9 @@ public interface UserPantryMapper {
 
     int updateByPrimaryKey(UserPantry row);
 
-    List<UserPantry> selectPantryByUserId(Long userId);
+    List<PantryDto> selectPantryByUserId(Long userId);
 
-    Long selectByUserIdAndIngredientId(Long userId, Long ingredientId);
+    UserPantry selectByUserIdAndIngredientId(@Param("userId") Long userId, @Param("ingredientId") Long ingredientId);
 
     int updateByIngredientIdSelective(@Param("ingredientId") Long ingredientId);
 }

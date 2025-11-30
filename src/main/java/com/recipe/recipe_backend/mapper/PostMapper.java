@@ -1,5 +1,6 @@
 package com.recipe.recipe_backend.mapper;
 
+import com.recipe.recipe_backend.dto.PostDto;
 import com.recipe.recipe_backend.entity.Post;
 import com.recipe.recipe_backend.entity.PostExample;
 import java.util.List;
@@ -33,4 +34,6 @@ public interface PostMapper {
     int updateByPrimaryKeyWithBLOBs(Post row);
 
     int updateByPrimaryKey(Post row);
+
+    List<PostDto> selectPostWithUser();
 }

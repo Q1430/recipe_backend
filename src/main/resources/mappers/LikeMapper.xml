@@ -208,4 +208,12 @@
       created_at = #{createdAt,jdbcType=TIMESTAMP}
     where id = #{id,jdbcType=BIGINT}
   </update>
+    <!-- 检查是否已点赞帖子 -->
+    <select id="countByUserIdAndPostId" resultType="java.lang.Integer">
+        SELECT count(*) FROM likes WHERE user_id = #{userId} AND post_id = #{postId}
+    </select>
+    <!-- 删除帖子点赞 -->
+    <delete id="deleteByUserIdAndPostId">
+        DELETE FROM likes WHERE user_id = #{userId} AND post_id = #{postId}
+    </delete>
 </mapper>

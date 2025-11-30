@@ -223,7 +223,7 @@
       created_at = #{createdAt,jdbcType=TIMESTAMP}
     where id = #{id,jdbcType=BIGINT}
   </update>
-    <select id="selectPantryByUserId" resultType="com.recipe.app.dto.PantryDto">
+    <select id="selectPantryByUserId" resultType="com.recipe.recipe_backend.dto.PantryDto">
         SELECT
             up.id,
             up.quantity,
@@ -237,9 +237,9 @@
         WHERE up.user_id = #{userId}
         ORDER BY up.created_at DESC
     </select>
-    <select id="selectIngredientIdByUserId" resultType="long">
+    <select id="selectByUserIdAndIngredientId" resultType="com.recipe.recipe_backend.entity.UserPantry">
         SELECT *
         FROM user_pantry
-        WHERE userId = #{userId} and ingredientId = #{ingredientId}
+        WHERE user_id = #{userId} and ingredient_id = #{ingredientId}
     </select>
 </mapper>

@@ -193,4 +193,12 @@
       sort_order = #{sortOrder,jdbcType=INTEGER}
     where id = #{id,jdbcType=BIGINT}
   </update>
+    <select id="selectByPostIds" resultMap="BaseResultMap">
+        SELECT * FROM post_images
+        WHERE post_id IN
+        <foreach item="item" index="index" collection="postIds" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+        ORDER BY post_id, sort_order ASC
+    </select>
 </mapper>

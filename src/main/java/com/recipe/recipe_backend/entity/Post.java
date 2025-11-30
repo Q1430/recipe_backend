@@ -10,6 +10,8 @@ public class Post implements Serializable {
 
     private Long relatedRecipeId;
 
+    private String title;
+
     private Integer viewCount;
 
     private Integer likeCount;
@@ -42,6 +44,14 @@ public class Post implements Serializable {
 
     public void setRelatedRecipeId(Long relatedRecipeId) {
         this.relatedRecipeId = relatedRecipeId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public Integer getViewCount() {
@@ -85,6 +95,7 @@ public class Post implements Serializable {
         sb.append(", id=").append(id);
         sb.append(", userId=").append(userId);
         sb.append(", relatedRecipeId=").append(relatedRecipeId);
+        sb.append(", title=").append(title);
         sb.append(", viewCount=").append(viewCount);
         sb.append(", likeCount=").append(likeCount);
         sb.append(", createdAt=").append(createdAt);

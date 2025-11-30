@@ -12,6 +12,8 @@ public class PantryDto {
 
     private Date expireDate;
 
+    private Long ingredientId;
+
     //Ingredient表的连表查询结果
 
     private String ingredientName;
