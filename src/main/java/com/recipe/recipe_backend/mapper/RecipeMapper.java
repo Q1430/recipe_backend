@@ -37,4 +37,6 @@ public interface RecipeMapper {
     List<Recipe> selectAll();
 
     List<Recipe> searchByIngredientIds(@Param("ingredientIds") List<Long> ingredientIds);
+
+    List<Recipe> searchByKeyword(@Param("keyword") String keyword);
 }

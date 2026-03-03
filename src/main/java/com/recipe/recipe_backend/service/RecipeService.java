@@ -103,4 +103,28 @@ public class RecipeService {
 
         return recipeDetailDto;
     }
+
+    /**
+     * 分页搜索菜谱
+     */
+    public PageInfo<RecipeDto> searchRecipes(String keyword,int page, int size){
+        PageHelper.startPage(page, size);
+
+        List<Recipe> recipes = recipeMapper.searchByKeyword(keyword);
+
+        //转换
+        PageInfo<Recipe> recipePageInfo = new PageInfo<>(recipes);
+        PageInfo<RecipeDto> recipePageInfoDto = new PageInfo<>();
+        BeanUtils.copyProperties(recipePageInfo, recipePageInfoDto);
+
+        List<RecipeDto> dtoList = recipePageInfo.getList().stream()
+                .map(this::convertToDto)
+                .toList();
+
+        recipePageInfoDto.setList(dtoList);
+        return recipePageInfoDto;
+    }
+
+
+
 }

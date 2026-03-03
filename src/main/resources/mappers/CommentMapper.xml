@@ -100,15 +100,15 @@
       <include refid="Example_Where_Clause" />
     </if>
   </delete>
-  <insert id="insert" parameterType="com.recipe.recipe_backend.entity.Comment">
-    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
-      SELECT LAST_INSERT_ID()
-    </selectKey>
-    insert into comments (user_id, content, recipe_id, 
-      post_id, created_at)
-    values (#{userId,jdbcType=BIGINT}, #{content,jdbcType=VARCHAR}, #{recipeId,jdbcType=BIGINT}, 
-      #{postId,jdbcType=BIGINT}, #{createdAt,jdbcType=TIMESTAMP})
-  </insert>
+<!--  <insert id="insert" parameterType="com.recipe.recipe_backend.entity.Comment">-->
+<!--    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">-->
+<!--      SELECT LAST_INSERT_ID()-->
+<!--    </selectKey>-->
+<!--    insert into comments (user_id, content, recipe_id, -->
+<!--      post_id, created_at)-->
+<!--    values (#{userId,jdbcType=BIGINT}, #{content,jdbcType=VARCHAR}, #{recipeId,jdbcType=BIGINT}, -->
+<!--      #{postId,jdbcType=BIGINT}, #{createdAt,jdbcType=TIMESTAMP})-->
+<!--  </insert>-->
   <insert id="insertSelective" parameterType="com.recipe.recipe_backend.entity.Comment">
     <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Long">
       SELECT LAST_INSERT_ID()
@@ -223,4 +223,34 @@
       created_at = #{createdAt,jdbcType=TIMESTAMP}
     where id = #{id,jdbcType=BIGINT}
   </update>
+
+    <!-- 插入评论 -->
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.recipe.recipe_backend.entity.Comment" useGeneratedKeys="true">
+        insert into comments (user_id, content, recipe_id, post_id, created_at)
+        values (#{userId}, #{content}, #{recipeId}, #{postId}, #{createdAt})
+    </insert>
+
+    <!-- 查询某个帖子的评论列表 (联表查询 users) -->
+    <select id="selectByPostId" resultMap="BaseResultMap">
+        SELECT
+            c.id, c.content, c.created_at,
+            u.id as user_id, u.username, u.nickname, u.avatar_url
+        FROM comments c
+                 JOIN users u ON c.user_id = u.id
+        WHERE c.post_id = #{postId}
+        ORDER BY c.created_at ASC -- 评论通常按时间正序排列
+    </select>
+
+    <!-- 查询某个菜谱的评论列表 -->
+    <select id="selectByRecipeId" resultMap="BaseResultMap">
+        SELECT
+            c.id, c.content, c.created_at,
+            u.id as user_id, u.username, u.nickname, u.avatar_url
+        FROM comments c
+                 JOIN users u ON c.user_id = u.id
+        WHERE c.recipe_id = #{recipeId}
+        ORDER BY c.created_at ASC
+    </select>
+
+
 </mapper>

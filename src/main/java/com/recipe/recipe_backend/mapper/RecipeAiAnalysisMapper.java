@@ -4,6 +4,7 @@ import com.recipe.recipe_backend.entity.RecipeAiAnalysis;
 import com.recipe.recipe_backend.entity.RecipeAiAnalysisExample;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.type.LongTypeHandler;
 
 public interface RecipeAiAnalysisMapper {
     long countByExample(RecipeAiAnalysisExample example);
@@ -33,4 +34,6 @@ public interface RecipeAiAnalysisMapper {
     int updateByPrimaryKeyWithBLOBs(RecipeAiAnalysis row);
 
     int updateByPrimaryKey(RecipeAiAnalysis row);
+
+    RecipeAiAnalysis selectByRecipeId(Long recipeId);
 }

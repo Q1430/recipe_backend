@@ -9,6 +9,7 @@
     <result column="fat" jdbcType="VARCHAR" property="fat" />
     <result column="carbs" jdbcType="VARCHAR" property="carbs" />
     <result column="suitable_for" jdbcType="VARCHAR" property="suitableFor" />
+    <result column="health_tips" jdbcType="LONGVARCHAR" property="healthTips" />
     <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
   </resultMap>
   <resultMap extends="BaseResultMap" id="ResultMapWithBLOBs" type="com.recipe.recipe_backend.entity.RecipeAiAnalysis">
@@ -318,4 +319,7 @@
       created_at = #{createdAt,jdbcType=TIMESTAMP}
     where id = #{id,jdbcType=BIGINT}
   </update>
+    <select id="selectByRecipeId" resultMap="BaseResultMap">
+        SELECT * FROM recipe_ai_analysis WHERE recipe_id = #{recipeId}
+    </select>
 </mapper>

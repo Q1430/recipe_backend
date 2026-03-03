@@ -1,5 +1,6 @@
 package com.recipe.recipe_backend.mapper;
 
+import com.recipe.recipe_backend.dto.CommentDto;
 import com.recipe.recipe_backend.entity.Comment;
 import com.recipe.recipe_backend.entity.CommentExample;
 import java.util.List;
@@ -27,4 +28,10 @@ public interface CommentMapper {
     int updateByPrimaryKeySelective(Comment row);
 
     int updateByPrimaryKey(Comment row);
+
+    // 获取帖子评论列表
+    List<CommentDto> selectByPostId(Long postId);
+
+    // 获取菜谱评论列表
+    List<CommentDto> selectByRecipeId(Long recipeId);
 }

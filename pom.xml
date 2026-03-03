@@ -110,6 +110,19 @@
             <artifactId>pagehelper-spring-boot-starter</artifactId>
             <version>1.4.7</version> <!-- 最新版本可去 Maven 仓库查询 -->
         </dependency>
+
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.genai</groupId>
+            <artifactId>google-genai</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+
     </dependencies>
 
     <build>
