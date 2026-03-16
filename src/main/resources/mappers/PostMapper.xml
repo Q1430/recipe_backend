@@ -119,7 +119,37 @@
                  LEFT JOIN users u ON p.user_id = u.id
         ORDER BY p.created_at DESC
     </select>
+    <!-- 通过用户名或标题模糊查询帖子-->
+    <select id="searchPosts" resultMap="PostWithUserMap">
+        SELECT
+        p.id, p.title, p.content, p.view_count, p.like_count, p.created_at, p.related_recipe_id,
+        u.id as user_id, u.username, u.nickname, u.avatar_url
+        FROM posts p
+        LEFT JOIN users u ON p.user_id = u.id
 
+        <!-- 动态条件：关键词不为空时才拼接 -->
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                p.title   LIKE CONCAT('%', #{keyword}, '%')  <!-- 标题模糊搜索 -->
+                OR
+                u.username LIKE CONCAT('%', #{keyword}, '%') <!-- 用户名模糊搜索 -->
+                )
+            </if>
+        </where>
+        ORDER BY p.created_at DESC
+    </select>
+
+    <!-- 根据用户ID查询自己的帖子 -->
+    <select id="selectPostsByUserId" resultMap="PostWithUserMap">
+        SELECT
+            p.id, p.title, p.content, p.view_count, p.like_count, p.created_at, p.related_recipe_id,
+            u.id as user_id, u.username, u.nickname, u.avatar_url
+        FROM posts p
+                 LEFT JOIN users u ON p.user_id = u.id
+        WHERE p.user_id = #{userId}
+        ORDER BY p.created_at DESC
+    </select>
     <!-- 标准查询 (保持不变) -->
     <select id="selectByExampleWithBLOBs" parameterType="com.recipe.recipe_backend.entity.PostExample" resultMap="ResultMapWithBLOBs">
         select
@@ -359,4 +389,5 @@
         created_at = #{createdAt,jdbcType=TIMESTAMP}
         where id = #{id,jdbcType=BIGINT}
     </update>
+
 </mapper>

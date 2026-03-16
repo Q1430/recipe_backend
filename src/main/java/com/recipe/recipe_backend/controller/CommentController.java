@@ -4,6 +4,7 @@ import com.github.pagehelper.PageInfo;
 import com.recipe.recipe_backend.dto.CommentCreateRequest;
 import com.recipe.recipe_backend.dto.CommentDto;
 import com.recipe.recipe_backend.service.CommentService;
+import com.recipe.recipe_backend.utils.CommentType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +42,7 @@ public class CommentController {
      */
     @GetMapping
     public ResponseEntity<PageInfo<CommentDto>> getComments(
-            @RequestParam String type,//post/recipe
+            @RequestParam CommentType type,//post/recipe
             @RequestParam Long id,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "20") int size

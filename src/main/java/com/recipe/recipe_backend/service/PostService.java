@@ -9,15 +9,13 @@ import com.recipe.recipe_backend.entity.PostImage;
 import com.recipe.recipe_backend.mapper.LikeMapper;
 import com.recipe.recipe_backend.mapper.PostImageMapper;
 import com.recipe.recipe_backend.mapper.PostMapper;
+import com.recipe.recipe_backend.utils.BusinessException;
 import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.java.Log;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -114,5 +112,100 @@ public class PostService {
         }
         //返回最后在那个组装好的分页结果
         return new PageInfo<>(postDto);
+    }
+    /**
+     * 删帖
+     */
+    public void deletePost(Long postId) {
+        Long userId = SecurityUtils.getCurrentUserId();
+        Post post = postMapper.selectByPrimaryKey(postId);
+
+        if (userId == null) {
+            throw new BusinessException(401, "请先登录");
+        }
+        if (post == null) {
+            throw new BusinessException(404, "帖子不存在");
+        }
+        if (!post.getUserId().equals(userId)){
+            throw new BusinessException(403, "您没有权限删除他人的帖子");
+        }
+
+        postMapper.deleteByPrimaryKey(postId);
+    }
+
+
+    /**
+     * 搜索帖子（标题+用户名）
+     */
+    public PageInfo<PostDto> searchPosts(String keyword, int page, int pageSize) {
+        Long userId = null;
+        try {
+            userId = SecurityUtils.getCurrentUserId();
+        } catch (Exception e) {
+            // 未登录忽略
+        }
+
+        PageHelper.startPage(page, pageSize);
+        List<PostDto> postDtoList = postMapper.searchPosts(keyword);
+
+        // 组装图片和点赞
+        assemblePostImagesAndLikeStatus(postDtoList, userId);
+
+        return new PageInfo<>(postDtoList);
+    }
+
+    /**
+     * 查询【当前登录用户】自己发布的所有帖子
+     */
+    public PageInfo<PostDto> getMyPosts(int page, int pageSize) {
+        // 1. 获取当前登录用户ID（未登录会直接抛异常）
+        Long userId = SecurityUtils.getCurrentUserId();
+        if (userId == null) {
+            throw new BusinessException(401, "请先登录");
+        }
+
+        // 2. 分页
+        PageHelper.startPage(page, pageSize);
+
+        // 3. 调用 Mapper 查询当前用户的帖子
+        List<PostDto> postDtoList = postMapper.selectPostsByUserId(userId);
+
+        // 4. 组装图片、点赞状态（和你原有逻辑一样）
+        assemblePostImagesAndLikeStatus(postDtoList, userId);
+
+        return new PageInfo<>(postDtoList);
+    }
+
+    /**
+     * 公共方法：给帖子列表组装图片 + 点赞状态
+     */
+    private void assemblePostImagesAndLikeStatus(List<PostDto> postDtoList, Long userId) {
+        if (postDtoList == null || postDtoList.isEmpty()) {
+            return;
+        }
+
+        // 批量查图片
+        List<Long> postIds = postDtoList.stream().map(PostDto::getId).collect(Collectors.toList());
+        List<PostImage> postImageList = postImageMapper.selectByPostIds(postIds);
+        Map<Long, List<PostImage>> imageMap = postImageList.stream()
+                .collect(Collectors.groupingBy(PostImage::getPostId));
+
+        // 赋值
+        for (PostDto dto : postDtoList) {
+            // 图片
+            List<PostImage> images = imageMap.get(dto.getId());
+            if (images != null) {
+                dto.setImageUrls(images.stream().map(PostImage::getImageUrl).toList());
+            } else {
+                dto.setImageUrls(new ArrayList<>());
+            }
+            // 点赞状态
+            if (userId != null) {
+                boolean isLiked = likeMapper.countByUserIdAndPostId(userId, dto.getId()) > 0;
+                dto.setIsLiked(isLiked);
+            } else {
+                dto.setIsLiked(false);
+            }
+        }
     }
 }

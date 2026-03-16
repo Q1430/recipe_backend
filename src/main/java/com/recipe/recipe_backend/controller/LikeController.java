@@ -5,10 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -31,7 +28,13 @@ public class LikeController {
         return ResponseEntity.ok(Map.of("isLiked", isLiked));
     }
 
-
-
-
+    /**
+     * 检查是否已经点赞
+     * @param postId
+     * @return
+     */
+    @GetMapping("/post/{postId}")
+    public ResponseEntity<?> checkLike(@PathVariable Long postId) {
+        return ResponseEntity.ok(likeService.isPostLike(postId));
+    }
 }

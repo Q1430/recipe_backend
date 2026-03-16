@@ -36,4 +36,8 @@ public interface PostMapper {
     int updateByPrimaryKey(Post row);
 
     List<PostDto> selectPostWithUser();
+
+    List<PostDto> searchPosts(@Param("keyword") String username);
+
+    List<PostDto> selectPostsByUserId(Long userId);
 }

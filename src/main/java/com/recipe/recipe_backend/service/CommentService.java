@@ -6,6 +6,7 @@ import com.recipe.recipe_backend.dto.CommentCreateRequest;
 import com.recipe.recipe_backend.dto.CommentDto;
 import com.recipe.recipe_backend.entity.Comment;
 import com.recipe.recipe_backend.mapper.CommentMapper;
+import com.recipe.recipe_backend.utils.CommentType;
 import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -42,19 +43,19 @@ public class CommentService {
     /**
      * 分页获取评论
      * @param type
-     * @param postId
+     * @param targetId
      * @param page
      * @param size
      * @return
      */
-    public PageInfo<CommentDto> getComments(String type,Long postId,int page,int size) {
+    public PageInfo<CommentDto> getComments(CommentType type, Long targetId, int page, int size) {
         PageHelper.startPage(page, size);
 
         List<CommentDto> list;
-        if("post".equalsIgnoreCase(type)){
-            list = commentMapper.selectByPostId(postId);
-        }else if("recipe".equalsIgnoreCase(type)){
-            list = commentMapper.selectByRecipeId(postId);
+        if(type.equals(CommentType.POST)){
+            list = commentMapper.selectByPostId(targetId);
+        }else if(type.equals(CommentType.RECIPE)){
+            list = commentMapper.selectByRecipeId(targetId);
         }else {
             throw new RuntimeException("未知的类型");
         }
@@ -62,6 +63,13 @@ public class CommentService {
         return new PageInfo<>(list);
     }
 
+
+//    public Boolean deleteComment(Long commentId,Long ownerUserId) {
+//        Long currentUserId = SecurityUtils.getCurrentUserId();
+//        if(commentId == null){
+//            return false;
+//        }else if (ownerUserId .equals(currentUserId) && ){}
+//    }
 
 
 }

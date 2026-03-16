@@ -51,6 +51,12 @@ public class LikeService {
         }
     }
 
+    /**
+     * 检查收藏状态
+     * @param postId
+     * @return
+     */
+
     public boolean isPostLike(Long postId) {
         try {
             Long userId = SecurityUtils.getCurrentUserId();

@@ -252,5 +252,10 @@
         ORDER BY c.created_at ASC
     </select>
 
+<!--  <select id="selectOwnerIdByCommentId" resultMap="BaseResultMap">-->
+<!--    SELECT-->
+<!--        user_id-->
+<!--    FROM comments-->
+<!--  </select>-->
 
 </mapper>

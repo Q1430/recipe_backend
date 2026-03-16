@@ -23,7 +23,7 @@ public class PostController {
      * 发布帖子
      * POST /api/posts
      */
-    @PostMapping
+    @PostMapping("/createPost")
     public ResponseEntity<?> createPost(@RequestBody PostCreateRequest request) {
         System.out.println("收到发帖请求: " + request);
         postService.createPost(request);
@@ -39,5 +39,47 @@ public class PostController {
             @RequestParam(defaultValue = "10") int size
     ) {
         return ResponseEntity.ok(postService.getPostList(page, size));
+    }
+
+    /**
+     * 删除帖子
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/post/{id}")
+    public ResponseEntity<?> deletePost(@PathVariable Long id) {
+        postService.deletePost(id);
+        return ResponseEntity.ok(Map.of("message", "Post deleted successfully"));
+    }
+
+
+    /**
+     * 用户名+标题搜索帖子
+     * @param keyword
+     * @param page
+     * @param size
+     * @return
+     */
+    @GetMapping("/searchpost")
+    public ResponseEntity<PageInfo<PostDto>> searchPosts(
+            @RequestParam String keyword,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return ResponseEntity.ok(postService.getPostList(page, size));
+    }
+
+    /**
+     * 查询我的帖子
+     * @param page
+     * @param size
+     * @return
+     */
+    @GetMapping("/myposts")
+    public ResponseEntity<PageInfo<PostDto>> getMyPosts(
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return ResponseEntity.ok(postService.getMyPosts(page, size));
     }
 }

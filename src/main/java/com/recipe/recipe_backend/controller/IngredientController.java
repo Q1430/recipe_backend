@@ -18,6 +18,11 @@ public class IngredientController {
 
     private final IngredientService ingredientService;
 
+    /**
+     * 搜索食材
+     * @param ingredientName
+     * @return
+     */
     @GetMapping("search")
     public ResponseEntity<List<Ingredient>> searchByName(@RequestParam String ingredientName) {
         return ResponseEntity.ok(ingredientService.searchIngredients(ingredientName));

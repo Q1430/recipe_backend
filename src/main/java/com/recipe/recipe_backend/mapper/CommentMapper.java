@@ -29,6 +29,8 @@ public interface CommentMapper {
 
     int updateByPrimaryKey(Comment row);
 
+//    int selectOwnerIdByCommentId(Long id);
+
     // 获取帖子评论列表
     List<CommentDto> selectByPostId(Long postId);
 
