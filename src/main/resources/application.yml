@@ -2,7 +2,8 @@ spring:
   datasource:
     # useSSL=false: 关闭 SSL 警告
     # serverTimezone=Asia/Shanghai: 对应我们之前 Docker 设置的时区
-    url: jdbc:mysql://107.172.155.123:3306/recipe_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    # 下面加了 &allowPublicKeyRetrieval=true 来解决刚才的报错
+    url: jdbc:mysql://107.172.155.123:3306/recipe_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     # 2. 数据库账号
     username: root
     # 3. 数据库密码

@@ -35,7 +35,6 @@ public class UserService {
         // 2. 更新字段 (只更新前端传过来的非 null 字段)
         if (request.getNickname() != null) user.setNickname(request.getNickname());
         if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl());
-        if (request.getBio() != null) user.setBio(request.getBio());
 
         // 3. 保存回数据库
          userMapper.updateByPrimaryKey(user);
