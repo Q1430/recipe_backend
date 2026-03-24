@@ -9,6 +9,19 @@
     <result column="post_id" jdbcType="BIGINT" property="postId" />
     <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
   </resultMap>
+  <!--用于返回 CommentDto 的 ResultMap -->
+  <resultMap id="CommentDtoMap" type="com.recipe.recipe_backend.dto.CommentDto">
+    <id column="id" property="id"/>
+    <result column="content" property="content"/>
+    <result column="created_at" property="createdAt"/>
+    <association property="author" javaType="com.recipe.recipe_backend.dto.UserSimpleDto">
+      <id column="user_id" property="id"/>
+      <result column="username" property="username"/>
+      <result column="nickname" property="nickname"/>
+      <result column="avatar_url" property="avatarUrl"/>
+    </association>
+  </resultMap>
+
   <sql id="Example_Where_Clause">
     <where>
       <foreach collection="oredCriteria" item="criteria" separator="or">
@@ -231,7 +244,7 @@
     </insert>
 
     <!-- 查询某个帖子的评论列表 (联表查询 users) -->
-    <select id="selectByPostId" resultMap="BaseResultMap">
+    <select id="selectByPostId" resultMap="CommentDtoMap">
         SELECT
             c.id, c.content, c.created_at,
             u.id as user_id, u.username, u.nickname, u.avatar_url
@@ -242,7 +255,7 @@
     </select>
 
     <!-- 查询某个菜谱的评论列表 -->
-    <select id="selectByRecipeId" resultMap="BaseResultMap">
+    <select id="selectByRecipeId" resultMap="CommentDtoMap">
         SELECT
             c.id, c.content, c.created_at,
             u.id as user_id, u.username, u.nickname, u.avatar_url

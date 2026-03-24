@@ -39,4 +39,17 @@ public interface RecipeMapper {
     List<Recipe> searchByIngredientIds(@Param("ingredientIds") List<Long> ingredientIds);
 
     List<Recipe> searchByKeyword(@Param("keyword") String keyword);
+
+    List<String> getAllCategories();
+
+    List<Recipe> selectByCategories(List<String> categories);
+
+    List<Recipe> selectRandom();
+    //原子自增浏览量，避免并发问题
+    void incrementViewCount(Long id);
+    //按热度排序（like_count 优先，view_count 次之）
+    List<Recipe> selectPopular();
+
+
+
 }

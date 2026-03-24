@@ -470,4 +470,43 @@
         <!-- 如果想同时也搜描述，可以加上 OR description LIKE ... -->
         ORDER BY view_count DESC -- 可以按热度排序
     </select>
+  <!-- 找出所有不重复的分类，并且排除掉空值-->
+  <select id="getAllCategories" resultType="java.lang.String">
+    SELECT DISTINCT category
+    FROM recipes
+    WHERE category IS NOT NULL AND category != ''
+  </select>
+<!--  根据种类查找-->
+  <select id="selectByCategory" parameterType="java.lang.String" resultMap="BaseResultMap">
+    SELECT * FROM recipes
+    WHERE category = #{category}
+    ORDER BY view_count DESC
+  </select>
+  <!-- 多个分类查询：parameterType 改成 List -->
+  <select id="selectByCategories" parameterType="java.util.List" resultMap="BaseResultMap">
+    SELECT * FROM recipes
+    WHERE category IN
+    <foreach collection="list" item="category" open="(" separator="," close=")">
+      #{category}
+    </foreach>
+    ORDER BY view_count DESC
+  </select>
+  <!--  随机获取10道-->
+  <select id="selectRandom" resultMap="BaseResultMap">
+    SELECT * FROM recipes
+    ORDER BY RAND()
+  </select>
+  <!-- 浏览量原子自增 这里用 view_count = view_count + 1而不是先读再写，是因为数据库层面的原子操作可以防止高并发时多个请求同时读到同一个值再写回，导致计数丢失。-->
+  <update id="incrementViewCount" parameterType="java.lang.Long">
+    UPDATE recipes
+    SET view_count = view_count + 1
+    WHERE id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <!-- 获取热门菜谱：先按点赞数排序，点赞相同的再按浏览量排 -->
+  <select id="selectPopular" resultMap="BaseResultMap">
+    SELECT * FROM recipes
+    ORDER BY like_count DESC, view_count DESC
+  </select>
+
 </mapper>

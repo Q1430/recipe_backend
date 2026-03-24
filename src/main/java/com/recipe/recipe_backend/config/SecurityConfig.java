@@ -13,6 +13,11 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -28,6 +33,7 @@ public class SecurityConfig {
         http
                 //禁用csrf
                 .csrf(AbstractHttpConfigurer::disable)
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 //配置api访问权限
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
                         //允许所有访问注册和登录
@@ -48,5 +54,28 @@ public class SecurityConfig {
                 //添加jwt过滤器
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+
+        // 允许的前端地址，开发阶段写 * 或者你前端的具体地址
+        config.setAllowedOriginPatterns(List.of("*"));
+
+        // 允许的 HTTP 方法
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+
+        // 允许的请求头（* 表示全部，包括 Authorization）
+        config.setAllowedHeaders(List.of("*"));
+
+        // 允许前端读取响应头（比如自定义 token 头）
+        config.setExposedHeaders(List.of("Authorization"));
+
+        // 允许携带 Cookie / Authorization 头
+        config.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config); // 对所有路径生效
+        return source;
     }
 }

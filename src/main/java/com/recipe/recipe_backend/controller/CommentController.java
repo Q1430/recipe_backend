@@ -27,7 +27,7 @@ public class CommentController {
     @PostMapping
     public ResponseEntity<?> createComment(@RequestBody CommentCreateRequest comment) {
         commentService.createComment(comment);
-        return ResponseEntity.ok(Map.of("true", comment));
+        return ResponseEntity.ok(Map.of("message", "评论发布成功"));
     }
 
     /**
@@ -49,4 +49,15 @@ public class CommentController {
     ) {
         return ResponseEntity.ok(commentService.getComments(type, id, page, size));
     }
+
+    /**
+     * 删除评论（仅限本人）
+     * DELETE /api/comments/{id}
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteComment(@PathVariable Long id) {
+        commentService.deleteComment(id);
+        return ResponseEntity.ok(Map.of("message", "评论已删除"));
+    }
+
 }

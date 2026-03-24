@@ -5,6 +5,8 @@ import com.github.pagehelper.PageInfo;
 import com.recipe.recipe_backend.dto.RecipeDto;
 import com.recipe.recipe_backend.entity.Recipe;
 import com.recipe.recipe_backend.entity.UserFavorite;
+import com.recipe.recipe_backend.mapper.PostMapper;
+import com.recipe.recipe_backend.mapper.RecipeMapper;
 import com.recipe.recipe_backend.mapper.UserFavoriteMapper;
 import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,8 @@ import java.util.stream.Collectors;
 public class FavoriteService {
 
     private final UserFavoriteMapper userFavoriteMapper;
+    private final RecipeMapper recipeMapper;
+
     /**
      * 切换收藏状态
      */
@@ -31,14 +35,24 @@ public class FavoriteService {
         Long userId = SecurityUtils.getCurrentUserId();
         //检查是否已收藏
         Integer count = userFavoriteMapper.countByUserIdAndRecipeId(userId,recipeId);
+        //获取食谱当前信息
+        Recipe recipe = recipeMapper.selectByPrimaryKey(recipeId);
+
         if (count > 0) {
+            //取消点赞
             userFavoriteMapper.deleteByUserIdAndRecipeId(userId,recipeId);
+            //更新点赞数-1
+            recipe.setFavoriteCount(Math.max(0, recipe.getFavoriteCount() - 1));
+            recipeMapper.updateByPrimaryKeySelective(recipe);
             return false;//返回false表示当前为未收藏
         }else{
             UserFavorite userFavorite = new UserFavorite();
             userFavorite.setUserId(userId);
             userFavorite.setRecipeId(recipeId);
             userFavoriteMapper.insert(userFavorite);
+            //更新食谱收藏数+1
+            recipe.setFavoriteCount(recipe.getFavoriteCount() + 1);
+            recipeMapper.updateByPrimaryKeySelective(recipe);
             return  true;//
         }
     }
@@ -49,16 +63,20 @@ public class FavoriteService {
     public PageInfo<RecipeDto> getMyFavorites(int page, int size) {
         Long userId = SecurityUtils.getCurrentUserId();
         PageHelper.startPage(page, size);
+
         //调用UserFavoriteMapper中的关联查询
         List<Recipe> recipeList = userFavoriteMapper.selectRecipesByUserId(userId);
-        PageInfo<RecipeDto> dtoPageInfo = new PageInfo<>();
-        BeanUtils.copyProperties(recipeList, dtoPageInfo);
 
         List<RecipeDto> dtoList = recipeList.stream().map(recipe -> {
             RecipeDto recipeDto = new RecipeDto();
             BeanUtils.copyProperties(recipe, recipeDto);
             return recipeDto;
         }).collect(Collectors.toList());
+
+        PageInfo<Recipe> recipePageInfo = new PageInfo<>(recipeList);
+        PageInfo<RecipeDto> dtoPageInfo = new PageInfo<>();
+        BeanUtils.copyProperties(recipePageInfo, dtoPageInfo);
+
 
         dtoPageInfo.setList(dtoList);
         return dtoPageInfo;

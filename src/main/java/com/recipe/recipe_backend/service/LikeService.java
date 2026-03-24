@@ -34,7 +34,7 @@ public class LikeService {
         }
         if (count > 0) {
             //取消点赞
-            likeMapper.deleteByPrimaryKey(postId);
+            likeMapper.deleteByUserIdAndPostId(userId,postId);
             //更新帖子点赞数-1
             post.setLikeCount(Math.max(0, post.getLikeCount() - 1));
             postMapper.updateByPrimaryKeySelective(post);

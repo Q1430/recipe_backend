@@ -4,6 +4,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.recipe.recipe_backend.dto.PostCreateRequest;
 import com.recipe.recipe_backend.dto.PostDto;
+import com.recipe.recipe_backend.dto.PostUpdateRequest;
 import com.recipe.recipe_backend.entity.Post;
 import com.recipe.recipe_backend.entity.PostImage;
 import com.recipe.recipe_backend.mapper.LikeMapper;
@@ -14,7 +15,6 @@ import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +50,7 @@ public class PostService {
         //保存关联图片
         List<String> imageUrls = request.getImageUrls();
         System.out.println("收到的图片列表: " + imageUrls);
-        if (imageUrls != null || imageUrls.isEmpty()) {
+        if (imageUrls != null && !imageUrls.isEmpty()) {
             System.out.println("准备插入 " + imageUrls.size() + " 张图片...");
             for (int i = 0; i< imageUrls.size(); i++) {
                 PostImage postImage = new PostImage();
@@ -105,7 +105,7 @@ public class PostService {
             if (userId != null) {
                 // 这里为了性能，可以做批量查询优化，但先用循环简单实现
                 boolean isLike = likeMapper.countByUserIdAndPostId(userId, dto.getId()) > 0;
-                dto.setIsLiked(true);
+                dto.setIsLiked(isLike);
             }else  {
                 dto.setIsLiked(false);
             }
@@ -208,4 +208,51 @@ public class PostService {
             }
         }
     }
+
+    /**
+     * 获取单个帖子详情，同时浏览量 +1
+     */
+    public PostDto getPostDetail(Long postId) {
+        PostDto postDto = postMapper.selectPostByIdWithUser(postId);
+        if (postDto == null) {
+            throw new BusinessException(404, "帖子不存在");
+        }
+
+        // 组装图片
+        List<PostImage> images = postImageMapper.selectByPostIds(List.of(postId));
+        postDto.setImageUrls(images.stream().map(PostImage::getImageUrl).toList());
+
+        // 组装点赞状态
+        Long userId = null;
+        try { userId = SecurityUtils.getCurrentUserId(); } catch (Exception ignored) {}
+        if (userId != null) {
+            postDto.setIsLiked(likeMapper.countByUserIdAndPostId(userId, postId) > 0);
+        } else {
+            postDto.setIsLiked(false);
+        }
+
+        // 浏览量 +1
+        postMapper.incrementPostViewCount(postId);
+
+        return postDto;
+    }
+
+    /**
+     * 编辑帖子（仅限本人）
+     */
+    public void updatePost(Long postId, PostUpdateRequest request) {
+        Long userId = SecurityUtils.getCurrentUserId();
+        Post post = postMapper.selectByPrimaryKey(postId);
+
+        if (post == null) throw new BusinessException(404, "帖子不存在");
+        if (!post.getUserId().equals(userId)) throw new BusinessException(403, "无权编辑他人的帖子");
+
+        Post update = new Post();
+        update.setId(postId);
+        if (request.getTitle() != null) update.setTitle(request.getTitle());
+        if (request.getContent() != null) update.setContent(request.getContent());
+
+        postMapper.updateByPrimaryKeySelective(update);
+    }
+
 }

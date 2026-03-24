@@ -6,6 +6,7 @@ import com.recipe.recipe_backend.dto.CommentCreateRequest;
 import com.recipe.recipe_backend.dto.CommentDto;
 import com.recipe.recipe_backend.entity.Comment;
 import com.recipe.recipe_backend.mapper.CommentMapper;
+import com.recipe.recipe_backend.utils.BusinessException;
 import com.recipe.recipe_backend.utils.CommentType;
 import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
@@ -64,12 +65,20 @@ public class CommentService {
     }
 
 
-//    public Boolean deleteComment(Long commentId,Long ownerUserId) {
-//        Long currentUserId = SecurityUtils.getCurrentUserId();
-//        if(commentId == null){
-//            return false;
-//        }else if (ownerUserId .equals(currentUserId) && ){}
-//    }
+    public void deleteComment(Long commentId) {
+        Long currentUserId = SecurityUtils.getCurrentUserId();
+
+        Comment comment = commentMapper.selectByPrimaryKey(commentId);
+        if (comment == null) {
+            throw new BusinessException(404, "评论不存在");
+        }
+        if (!comment.getUserId().equals(currentUserId)) {
+            throw new BusinessException(403, "无权删除他人的评论");
+        }
+
+        commentMapper.deleteByPrimaryKey(commentId);
+    }
+
 
 
 }

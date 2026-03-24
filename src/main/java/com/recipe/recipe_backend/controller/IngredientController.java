@@ -29,4 +29,14 @@ public class IngredientController {
     }
 
 
+    /**
+     * 获取所有食材
+     * @return
+     */
+    @GetMapping("allingredients")
+    public ResponseEntity<List<Ingredient>> searchAllIngredients() {
+        return ResponseEntity.ok(ingredientService.getAllIngredients());
+    }
+
+
 }

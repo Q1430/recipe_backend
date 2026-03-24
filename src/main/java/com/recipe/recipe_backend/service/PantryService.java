@@ -67,7 +67,7 @@ public class PantryService {
         if(ingredientId==null || userId==null||existingItem==null){
             return false;
         }else {
-            return userPantryMapper.deleteByPrimaryKey(ingredientId)>0;
+            return userPantryMapper.deleteByUserIdAndIngredientId(userId, ingredientId) > 0;
         }
     }
 }

@@ -9,6 +9,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -40,4 +42,31 @@ public class UserController {
         userService.updateProfile(currentUsername, request);
         return ResponseEntity.ok("资料更新成功");
     }
+    /**
+     * 查看指定用户的公开主页
+     * GET /api/users/{id}
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<UserProfileDto> getUserById(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
+
+    /**
+     * 修改密码
+     * PUT /api/users/password
+     * Body: { "oldPassword": "xxx", "newPassword": "yyy" }
+     */
+    @PutMapping("/password")
+    public ResponseEntity<String> changePassword(@RequestBody Map<String, String> request) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String currentUsername = authentication.getName();
+
+        String oldPassword = request.get("oldPassword");
+        String newPassword = request.get("newPassword");
+
+        userService.changePassword(currentUsername, oldPassword, newPassword);
+        return ResponseEntity.ok("密码修改成功");
+    }
+
+
 }

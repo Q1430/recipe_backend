@@ -35,4 +35,7 @@ public interface UserPantryMapper {
     UserPantry selectByUserIdAndIngredientId(@Param("userId") Long userId, @Param("ingredientId") Long ingredientId);
 
     int updateByIngredientIdSelective(@Param("ingredientId") Long ingredientId);
+
+    int deleteByUserIdAndIngredientId(@Param("userId") Long userId, @Param("ingredientId") Long ingredientId);
+
 }

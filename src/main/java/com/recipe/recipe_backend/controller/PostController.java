@@ -3,6 +3,7 @@ package com.recipe.recipe_backend.controller;
 import com.github.pagehelper.PageInfo;
 import com.recipe.recipe_backend.dto.PostCreateRequest;
 import com.recipe.recipe_backend.dto.PostDto;
+import com.recipe.recipe_backend.dto.PostUpdateRequest;
 import com.recipe.recipe_backend.entity.Post;
 import com.recipe.recipe_backend.service.PostService;
 import io.minio.MakeBucketArgs;
@@ -66,7 +67,7 @@ public class PostController {
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        return ResponseEntity.ok(postService.getPostList(page, size));
+        return ResponseEntity.ok(postService.searchPosts(keyword,page, size));
     }
 
     /**
@@ -82,4 +83,26 @@ public class PostController {
     ) {
         return ResponseEntity.ok(postService.getMyPosts(page, size));
     }
+
+    /**
+     * 获取帖子详情
+     * GET /api/posts/{id}
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<PostDto> getPostDetail(@PathVariable Long id) {
+        return ResponseEntity.ok(postService.getPostDetail(id));
+    }
+
+    /**
+     * 编辑帖子（仅限本人）
+     * PUT /api/posts/{id}
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updatePost(
+            @PathVariable Long id,
+            @RequestBody PostUpdateRequest request) {
+        postService.updatePost(id, request);
+        return ResponseEntity.ok(Map.of("message", "帖子更新成功"));
+    }
+
 }

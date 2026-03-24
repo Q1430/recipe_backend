@@ -40,4 +40,11 @@ public interface PostMapper {
     List<PostDto> searchPosts(@Param("keyword") String username);
 
     List<PostDto> selectPostsByUserId(Long userId);
+
+    // 根据 ID 查询单个帖子（带作者信息，返回 DTO）
+    PostDto selectPostByIdWithUser(@Param("id") Long id);
+
+    // 帖子浏览量原子自增
+    void incrementPostViewCount(Long id);
+
 }
