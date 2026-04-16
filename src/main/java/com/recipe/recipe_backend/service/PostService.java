@@ -47,37 +47,47 @@ public class PostService {
         postMapper.insert(post);
         System.out.println("Post插入成功，ID为: " + post.getId());
 
-        //保存关联图片
-        List<String> imageUrls = request.getImageUrls();
-        System.out.println("收到的图片列表: " + imageUrls);
-        if (imageUrls != null && !imageUrls.isEmpty()) {
-            System.out.println("准备插入 " + imageUrls.size() + " 张图片...");
-            for (int i = 0; i< imageUrls.size(); i++) {
-                PostImage postImage = new PostImage();
-                postImage.setPostId(post.getId());
-                postImage.setImageUrl(imageUrls.get(i));
-                postImage.setSortOrder(i);
-                System.out.println("正在插入图片: " + imageUrls);
+        //保存关联图片（过滤掉无效条目）
+        List<String> rawImageUrls = request.getImageUrls();
+        List<String> imageUrls = rawImageUrls == null ? List.of() : rawImageUrls.stream()
+                .filter(url -> url != null && url.startsWith("http"))
+                .collect(Collectors.toList());
 
-                postImageMapper.insert(postImage);
-            }
-        }else {
-            System.out.println("图片列表为空，跳过图片插入。");
+        if (imageUrls.size() > 9) {
+            throw new BusinessException(400, "最多只能上传9张图片");
+        }
+
+        for (int i = 0; i < imageUrls.size(); i++) {
+            PostImage postImage = new PostImage();
+            postImage.setPostId(post.getId());
+            postImage.setImageUrl(imageUrls.get(i));
+            postImage.setSortOrder(i);
+            postImageMapper.insert(postImage);
         }
     }
+    // 合法的 sortBy 白名单，防止非法值传入
+    private static final java.util.Set<String> VALID_SORT = java.util.Set.of(
+            "newest", "most_liked", "most_viewed", "last_comment"
+    );
+
     /**
      * 查询所有帖子
+     * sortBy: newest | most_liked | most_viewed | last_comment
      */
-    public PageInfo<PostDto> getPostList(int page, int pageSize) {
+    public PageInfo<PostDto> getPostList(int page, int pageSize, String sortBy) {
+        if (!VALID_SORT.contains(sortBy)) {
+            sortBy = "most_viewed";
+        }
+
         Long userId = null;
         try {
             userId = SecurityUtils.getCurrentUserId();
-        }catch (Exception e){
+        } catch (Exception e) {
             //用户未登录忽略
         }
 
         PageHelper.startPage(page, pageSize);
-        List<PostDto> postDto = postMapper.selectPostWithUser();
+        List<PostDto> postDto = postMapper.selectPostWithUser(sortBy);
         //如果没有数据，直接返回空对象
         if (postDto == null) {
             return new PageInfo<>();

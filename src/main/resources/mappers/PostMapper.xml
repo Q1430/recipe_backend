@@ -110,14 +110,28 @@
         </where>
     </sql>
 
-    <!-- ▼▼▼ 新增：查询带用户信息的帖子列表 ▼▼▼ -->
+    <!-- 广场列表：支持4种排序（newest / most_liked / most_viewed / last_comment） -->
     <select id="selectPostWithUser" resultMap="PostWithUserMap">
         SELECT
             p.id, p.title, p.content, p.view_count, p.like_count, p.created_at, p.related_recipe_id,
             u.id as user_id, u.username, u.nickname, u.avatar_url
         FROM posts p
-                 LEFT JOIN users u ON p.user_id = u.id
-        ORDER BY p.created_at DESC
+            LEFT JOIN users u ON p.user_id = u.id
+        <if test="sortBy == 'last_comment'">
+            LEFT JOIN (
+                SELECT post_id, MAX(created_at) AS last_comment_at
+                FROM comments
+                WHERE post_id IS NOT NULL
+                GROUP BY post_id
+            ) lc ON lc.post_id = p.id
+        </if>
+        ORDER BY
+        <choose>
+            <when test="sortBy == 'newest'">p.created_at DESC</when>
+            <when test="sortBy == 'most_liked'">p.like_count DESC, p.created_at DESC</when>
+            <when test="sortBy == 'last_comment'">COALESCE(lc.last_comment_at, p.created_at) DESC</when>
+            <otherwise>p.view_count DESC, p.created_at DESC</otherwise>
+        </choose>
     </select>
     <!-- 通过用户名或标题模糊查询帖子-->
     <select id="searchPosts" resultMap="PostWithUserMap">

@@ -167,13 +167,10 @@ public class RecipeService {
         if(recipe == null){
             return null;
         }
-
         //查步骤表
         List<RecipeStep> recipeSteps = recipeStepMapper.selectByRecipeId(recipeId);
-
         //查配料表
         List<RecipeIngredient> recipeIngredients = recipeIngredientMapper.selectByRecipeId(recipeId);
-
         //组装DTO
         RecipeDetailDto recipeDetailDto = new RecipeDetailDto();
         //复制主表属性

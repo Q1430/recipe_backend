@@ -24,7 +24,7 @@ public class PostController {
      * 发布帖子
      * POST /api/posts
      */
-    @PostMapping("/createPost")
+    @PostMapping("/createpost")
     public ResponseEntity<?> createPost(@RequestBody PostCreateRequest request) {
         System.out.println("收到发帖请求: " + request);
         postService.createPost(request);
@@ -32,14 +32,16 @@ public class PostController {
     }
     /**
      * 获取广场列表
-     * GET /api/posts?page=1&size=10
+     * GET /api/posts?page=1&size=10&sortBy=newest
+     * sortBy 可选值jiang浏览，默认）| last_comment（最近评论）
      */
     @GetMapping
     public ResponseEntity<PageInfo<PostDto>> getPostList(
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "most_viewed") String sortBy
     ) {
-        return ResponseEntity.ok(postService.getPostList(page, size));
+        return ResponseEntity.ok(postService.getPostList(page, size, sortBy));
     }
 
     /**

@@ -29,8 +29,8 @@ public class FileController {
         if (originalFilename == null || !originalFilename.matches(".*\\.(jpg|jpeg|png|webp)$")) {
             throw new BusinessException(400, "只支持上传图片文件");
         }
-        if (file.getSize() > 10 * 1024 * 1024) { // 10MB
-            throw new BusinessException(400, "文件大小不能超过10MB");
+        if (file.getSize() > 100 * 1024 * 1024) { // 10MB
+            throw new BusinessException(400, "文件大小不能超过100MB");
         }
 
         String fileName = fileStorageService.uploadFile(file);

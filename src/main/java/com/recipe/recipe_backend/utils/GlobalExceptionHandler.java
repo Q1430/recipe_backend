@@ -14,7 +14,6 @@ public class GlobalExceptionHandler {
         //提取异常中的错误码和错误信息，包装成result返回
         return Result.error(e.getCode(), e.getMessage());
     }
-
     /**
      * 兜底拦截：捕获其他所有未预料到的系统异常 (如空指针、数据库连接失败等)
      */

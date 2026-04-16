@@ -35,7 +35,6 @@ public class FileStorageService {
             if (!isPresent) {
                 minioClient.makeBucket(MakeBucketArgs.builder().bucket(bucketName).build());
             }
-
             //生成唯一文件名
             String originalFileName = file.getOriginalFilename();
             String extension = originalFileName.substring(originalFileName.lastIndexOf("."));
