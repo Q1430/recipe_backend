@@ -242,9 +242,18 @@
         FROM user_pantry
         WHERE user_id = #{userId} and ingredient_id = #{ingredientId}
     </select>
+  <select id="selectByUserIdAndPantryId" resultType="com.recipe.recipe_backend.entity.UserPantry">
+    SELECT *
+    FROM user_pantry
+    WHERE user_id = #{userId} and id = #{id}
+  </select>
   <delete id="deleteByUserIdAndIngredientId">
     DELETE FROM user_pantry
     WHERE user_id = #{userId} AND ingredient_id = #{ingredientId}
+  </delete>
+  <delete id="deleteByUserIdAndPantryId">
+    DELETE FROM user_pantry
+    WHERE user_id = #{userId} AND id = #{id}
   </delete>
 
 </mapper>

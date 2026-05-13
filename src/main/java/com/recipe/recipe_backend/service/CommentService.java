@@ -13,6 +13,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -38,6 +41,7 @@ public class CommentService {
         comment.setPostId(commentCreateRequest.getPostId());
         comment.setRecipeId(commentCreateRequest.getRecipeId());
         comment.setUserId(userId);
+        comment.setCreatedAt(LocalDateTime.now());
         commentMapper.insert(comment);
     }
 

@@ -5,6 +5,8 @@ import com.recipe.recipe_backend.entity.UserPantry;
 import com.recipe.recipe_backend.mapper.UserPantryMapper;
 import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PantryService {
 
+    private static final Logger log = LoggerFactory.getLogger(PantryService.class);
     private final UserPantryMapper userPantryMapper;
 
     //获取我的冰箱列表
@@ -61,13 +64,14 @@ public class PantryService {
         }
     }
 
-    public Boolean deleteFromPantry(Long ingredientId) {
+    public Boolean deleteFromPantry(Long id) {
         Long userId = SecurityUtils.getCurrentUserId();
-        UserPantry existingItem = userPantryMapper.selectByUserIdAndIngredientId(userId, ingredientId);
-        if(ingredientId==null || userId==null||existingItem==null){
+        UserPantry existingItem = userPantryMapper.selectByUserIdAndPantryId(userId, id);
+        log.info("existingItem:{},ingredientId:{},userId:{}",existingItem,id,userId);
+        if(id==null || userId==null||existingItem==null){
             return false;
         }else {
-            return userPantryMapper.deleteByUserIdAndIngredientId(userId, ingredientId) > 0;
+            return userPantryMapper.deleteByUserIdAndPantryId(userId, id) > 0;
         }
     }
 }

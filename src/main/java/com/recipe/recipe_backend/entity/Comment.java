@@ -1,6 +1,7 @@
 package com.recipe.recipe_backend.entity;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class Comment implements Serializable {
@@ -14,7 +15,7 @@ public class Comment implements Serializable {
 
     private Long postId;
 
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     private static final long serialVersionUID = 1L;
 
@@ -58,11 +59,11 @@ public class Comment implements Serializable {
         this.postId = postId;
     }
 
-    public Date getCreatedAt() {
+    public LocalDateTime  getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(LocalDateTime  createdAt) {
         this.createdAt = createdAt;
     }
 
