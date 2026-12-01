@@ -1,6 +1,9 @@
 package com.recipe.recipe_backend.entity;
 
+import org.springframework.cglib.core.Local;
+
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 public class Post implements Serializable {
@@ -16,7 +19,7 @@ public class Post implements Serializable {
 
     private Integer likeCount;
 
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     private String content;
 
@@ -70,11 +73,11 @@ public class Post implements Serializable {
         this.likeCount = likeCount;
     }
 
-    public Date getCreatedAt() {
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
 

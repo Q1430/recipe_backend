@@ -25,6 +25,9 @@ public class FileStorageService {
     @Value("${spring.minio.endpoint}")
     private String endpoint;
 
+    @Value("${spring.minio.public-endpoint:}")
+    private String publicEndpoint;
+
     /**
      * 上传文件并返回访问URL
      */
@@ -49,7 +52,7 @@ public class FileStorageService {
                             .contentType(file.getContentType())
                             .build()
             );
-            return endpoint+ "/" + bucketName + "/" + fileName;
+            return (publicEndpoint.isEmpty() ? endpoint : publicEndpoint) + "/" + bucketName + "/" + fileName;
         }catch (Exception e){
             throw new RuntimeException("文件上传失败" + e.getMessage());
         }

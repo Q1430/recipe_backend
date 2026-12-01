@@ -19,8 +19,7 @@ import java.util.function.Function;
 
 @Service
 public class JwtService {
-    //暂时先写在这里
-    @Value("${jwt.scret-key:1f3c9d7ae4b2c8f19a8f5d3e7b6c2a1f4c8d9b0e2f3a1c7d8e9b0c2a3f5e7d9}")
+    @Value("${jwt.secret-key}")
     private String jwtSecretKey;
 
     @Value("${jwt.expiration-ms:86400000}")

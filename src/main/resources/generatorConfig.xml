@@ -21,9 +21,9 @@
         <!-- ================= 数据库连接 ================= -->
         <!-- ⚠️⚠️⚠️ 请务必修改这里的 password 为你自己的数据库密码 ⚠️⚠️⚠️ -->
         <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
-                        connectionURL="jdbc:mysql://107.172.155.123:3306/recipe_db?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;nullCatalogMeansCurrent=true"
-                        userId="root"
-                        password="1430888526">
+                        connectionURL="jdbc:mysql://YOUR_DB_HOST:3306/recipe_db?useSSL=false&amp;serverTimezone=Asia/Shanghai&amp;nullCatalogMeansCurrent=true"
+                        userId="YOUR_DB_USERNAME"
+                        password="YOUR_DB_PASSWORD">
         </jdbcConnection>
 
         <!-- ================= 生成路径配置 ================= -->

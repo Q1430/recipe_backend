@@ -15,6 +15,9 @@ import com.recipe.recipe_backend.utils.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +43,7 @@ public class PostService {
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
         post.setRelatedRecipeId(request.getRelatedRecipeId());
+        post.setCreatedAt(LocalDateTime.now());
         //初始化计数器
         post.setViewCount(0);
         post.setLikeCount(0);
